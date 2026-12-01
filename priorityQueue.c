@@ -43,6 +43,60 @@ static void heapifyUp(priorityQueue *pq, int index){
     }
 }
 
+static void heapifyDown(priorityQueue *pq, int index){
+    
+    while(1){
+        int smallest = index;
+
+        int left = 2 * index + 1;
+        int right = 2 * index + 2;
+
+        if(left < pq->size && pq->nodes[left].priority < pq->nodes[smallest].priority){
+            smallest = left;
+        }
+
+        if(right < pq->size && pq->nodes[right].priority < pq->nodes[smallest].priority){
+            smallest = right;
+        }
+
+        if(smallest == index){
+            break;
+        }
+
+        heapNode temp = pq->nodes[smallest];
+        pq->nodes[smallest] = pq->nodes[index];
+        pq->nodes[index] = temp;
+
+        index = smallest;
+    }
+    
+}
+
+int extractMin(priorityQueue *pq, heapNode *minNode){
+    if(pq == NULL || minNode == NULL){
+        return 0;
+    }
+
+    if(pq->size == 0){
+        return 0;
+    }
+
+    if(pq->size == 1){
+        *minNode = pq->nodes[0];
+        pq->size--;
+        return 1;
+    }
+
+    *minNode = pq->nodes[0];
+
+    pq->nodes[0] = pq->nodes[pq->size - 1];
+    pq->size--;
+
+    heapifyDown(pq, 0);
+
+    return 1;
+}
+
 static int resizePQ(priorityQueue *pq){
     int newCapacity = pq->size * 2;
 
