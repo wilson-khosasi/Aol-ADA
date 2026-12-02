@@ -152,3 +152,12 @@ int isEmpty(priorityQueue *pq){
     
     return 0;
 }
+
+void freePriorityQueue(priorityQueue *pq){
+    if(pq == NULL){
+        return;
+    }
+
+    free(pq->nodes);
+    free(pq);
+}
