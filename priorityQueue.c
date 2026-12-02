@@ -140,3 +140,15 @@ int insert(priorityQueue *pq, int vertex, int priority){
 
     return 1;
 }
+
+int isEmpty(priorityQueue *pq){
+    if(pq == NULL){
+        return 1;
+    }
+
+    if(pq->size == 0){
+        return 1;
+    }
+    
+    return 0;
+}
