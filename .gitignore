@@ -1,6 +1,11 @@
 # Compiled executables
 *.exe
 
+# Test files
+testCreatePQ.c 
+testExtractMin.c 
+testInsertPQ.c 
+
 # Object files
 *.o
 
